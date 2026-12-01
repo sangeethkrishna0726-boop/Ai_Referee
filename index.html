@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#172522">
+  <title>Referee Desk · Football review</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body data-view="review">
+  <div class="app-shell">
+    <aside class="sidebar" aria-label="Main navigation">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 14h16l-1.2-6.1A2.4 2.4 0 0 0 16.4 6H7.6a2.4 2.4 0 0 0-2.4 1.9L4 14Z"/><path d="M6 14v2.3A2.7 2.7 0 0 0 8.7 19h6.6a2.7 2.7 0 0 0 2.7-2.7V14M9 6l-.7-2M15 6l.7-2"/></svg>
+        </div>
+        <div class="brand-copy"><div class="brand-name">Referee Desk</div><div class="brand-caption">Football review system</div></div>
+      </div>
+      <div class="side-section">
+        <div class="side-label">Match workspace</div>
+        <nav class="nav-list" aria-label="Workspace">
+          <button class="nav-button active" type="button" data-view="review" aria-current="page">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m8 5 11 7-11 7V5Z"/></svg><span>Match review</span>
+          </button>
+          <button class="nav-button" type="button" data-view="log">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01"/></svg><span>Event log</span><span class="nav-count" id="navFlagCount">00</span>
+          </button>
+        </nav>
+      </div>
+      <div class="sidebar-bottom">
+        <div class="authority"><i class="authority-dot"></i>Referee has final authority</div>
+        <div class="sidebar-note">Review the footage first. The referee makes the final call.</div>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <div class="breadcrumb">Football operations <span aria-hidden="true">/</span> <strong id="breadcrumbPage">Match review</strong></div>
+        <div class="session-state"><i class="state-dot"></i><span id="matchState">Demonstration ready · Football</span></div>
+      </header>
+
+      <div class="content">
+        <section class="page-heading">
+          <div><div class="eyebrow">Football officiating · video review</div><h1 id="pageTitle">Match review</h1><div class="page-subtitle" id="pageSubtitle">Review the moment, inspect the evidence, then make the call.</div></div>
+          <div class="heading-actions"><button class="button" id="exportButton" type="button" title="Export the football review log as CSV">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0 4-4m-4 4-4-4M5 17v3h14v-3"/></svg>Export log
+          </button></div>
+        </section>
+
+        <section class="screen" id="reviewScreen" aria-label="Football match review">
+          <div class="match-toolbar">
+            <div class="field match-field"><label for="matchName">Match</label><input id="matchName" value="Northside · Riverside" maxlength="80"></div>
+            <div class="field"><label>Sport</label><div class="football-lockup"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="m12 3 7 4v10l-7 4-7-4V7l7-4Z"/><path d="m12 8 4 2.5-1.5 4.5h-5L8 10.5 12 8Zm0-5v5m7-.5-3 2m3 7.5-4.5-2m-9.5 2 4.5-2m-4.5-7.5 3 2"/></svg>Football</div></div>
+            <div class="field"><label for="eventCategory">Event category</label><select id="eventCategory"><option>Boundary review</option><option>Possible foul</option><option>Offside review</option><option>Goal line review</option></select></div>
+            <div class="toolbar-rule" aria-hidden="true"></div>
+            <div class="toolbar-end">
+              <button class="button upload-button" id="uploadButton" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V4m0 0L8 8m4-4 4 4M5 14v5h14v-5"/></svg>Load footage</button>
+              <input class="file-input" id="videoInput" type="file" accept="video/*">
+              <button class="button primary" id="sampleButton" type="button">Run sample review</button>
+            </div>
+          </div>
+
+          <div class="workspace">
+            <section class="card video-panel" aria-label="Match footage">
+              <div class="card-heading">
+                <div><div class="card-title" id="footageTitle">Northside · Riverside</div><div class="card-caption" id="footageMeta">32 sec sample sequence</div></div>
+                <div class="source-pill"><i class="source-dot"></i><span id="feedLabel">Sample vision feed</span></div>
+              </div>
+              <div class="video-stage" id="videoStage">
+                <svg class="field-art" viewBox="0 0 960 540" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="960" height="540" fill="#1d3b2a"/><path d="M0 60h960M0 150h960M0 240h960M0 330h960M0 420h960M0 510h960" stroke="#264833" stroke-width="1"/><rect x="52" y="26" width="856" height="488" fill="none" stroke="#dfe7d4" stroke-opacity=".7" stroke-width="2"/><path d="M480 26v488M52 270h856" stroke="#dfe7d4" stroke-opacity=".7" stroke-width="2"/><circle cx="480" cy="270" r="68" fill="none" stroke="#dfe7d4" stroke-opacity=".7" stroke-width="2"/><rect x="52" y="150" width="120" height="240" fill="none" stroke="#dfe7d4" stroke-opacity=".7" stroke-width="2"/><rect x="788" y="150" width="120" height="240" fill="none" stroke="#dfe7d4" stroke-opacity=".7" stroke-width="2"/></svg>
+                <canvas id="sampleCanvas" width="960" height="540" aria-label="Simulated football tracking sequence with players and ball path"></canvas>
+                <video id="matchVideo" playsinline preload="metadata"></video>
+                <div class="feed-tag"><i></i><span id="feedMode">SAMPLE VISION FEED</span></div>
+                <div class="scorebug"><span id="homeTeam">NORTHSIDE</span><b>1 : 1</b><span id="awayTeam">RIVERSIDE</span><span>68:24</span></div>
+                <div class="sample-warning" id="sampleWarning"><span id="videoMessage">Preset incidents · no model is running</span></div>
+                <span class="capture-pin" id="capturePin" aria-hidden="true"></span>
+                <div class="video-empty"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m10 9 5 3-5 3V9Z"/></svg><strong>Load football footage</strong><span>Use the sample match for a ready-to-show review, or add a local video</span></div>
+              </div>
+              <div class="transport">
+                <button class="icon-button" id="playButton" type="button" aria-label="Pause sample" title="Play or pause"><svg id="playIcon" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l10-6.5L8 5.5Z"/></svg></button>
+                <button class="icon-button" id="backButton" type="button" aria-label="Back five seconds" title="Back five seconds"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7v5h5M5 12a7 7 0 1 1 2 5"/><path d="M12 9v6m0-6-2 1"/></svg></button>
+                <span class="timecode" id="currentTime">00:08</span>
+                <div class="seek-wrap">
+                  <input class="seek" id="seekBar" type="range" min="0" max="1000" value="250" aria-label="Seek match footage">
+                  <div class="timeline-markers" id="timelineMarkers" aria-label="Flagged moments"></div>
+                </div>
+                <span class="end-time" id="endTime">00:32</span>
+                <button class="icon-button" id="forwardButton" type="button" aria-label="Forward five seconds" title="Forward five seconds"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20 7v5h-5m4 0a7 7 0 1 0-2 5"/><path d="M12 9v6m0-6-2 1"/></svg></button>
+              </div>
+              <div class="video-footer"><div class="track-readout"><span><i></i><span id="playerTrackStatus">20 player tracks · simulated</span></span><span><i></i><span id="ballTrackStatus">Ball path · simulated</span></span></div><button class="button" id="markButton" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18M12 4h8l-2.3 4L20 12h-8"/></svg>Mark this moment</button></div>
+            </section>
+
+            <aside class="card review-panel" aria-label="Review queue and referee decision">
+              <div class="card-heading"><div><div class="card-title">Review queue</div><div class="card-caption">Select a moment to inspect its evidence</div></div><span class="flag-count" id="flagCount">03 flags</span></div>
+              <div class="flag-list" id="flagList"></div>
+              <div class="decision-card">
+                <div class="decision-heading"><div><h2 id="decisionTitle">Select a flag</h2><p id="decisionDescription">Select an analysis flag to review its frame and record your decision</p></div><span class="confidence" id="decisionConfidence">No score</span></div>
+                <img class="evidence" id="evidenceImage" alt="Evidence frame for the selected flag">
+                <div class="evidence-empty" id="evidenceEmpty">Select a flag to view its evidence frame</div>
+                <div class="decision-meta"><span>Timecode <b id="decisionTime">—:——</b></span><span>Decision by referee</span></div>
+                <div class="decision-actions"><button class="button confirm" type="button" data-decision="confirmed" disabled>Confirm</button><button class="button reject" type="button" data-decision="rejected" disabled>Reject</button><button class="button" type="button" data-decision="deferred" disabled>Defer</button></div>
+              </div>
+            </aside>
+          </div>
+          <div class="analysis-note"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-8h.01"/></svg><span><strong>Demonstration mode.</strong> The sample uses preset incidents and a simulated tracking view; it does not run a trained detection model. Uploaded footage supports manual review and evidence capture.</span></div>
+        </section>
+
+        <section class="screen" id="eventLogScreen" hidden aria-label="Football event log">
+          <section class="card log-card">
+            <div class="card-heading"><div><div class="card-title">Football event log</div><div class="card-caption">Review signals, evidence, and referee outcomes</div></div><button class="button small" id="clearButton" type="button">Clear log</button></div>
+            <div class="log-controls"><span class="log-summary" id="logSummary">0 recorded events · 0 need review</span><div class="log-tools"><input id="logSearch" type="search" placeholder="Search events" aria-label="Search events"><select id="logFilter" aria-label="Filter by referee decision"><option value="all">All decisions</option><option value="pending">Needs review</option><option value="confirmed">Confirmed</option><option value="rejected">Rejected</option><option value="deferred">Deferred</option></select></div></div>
+            <div class="table-wrap"><table><thead><tr><th>Event</th><th>Time</th><th>Incident</th><th>System output</th><th>Confidence</th><th>Referee decision</th><th></th></tr></thead><tbody id="logBody"></tbody></table></div>
+          </section>
+        </section>
+        <div class="page-footnote"><span>Illustrative sample signals · the referee makes the final call</span><span>Local footage and review records stay in this browser</span></div>
+      </div>
+    </main>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="app.js" defer></script>
+</body>
+</html>
